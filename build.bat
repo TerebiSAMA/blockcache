@@ -55,7 +55,10 @@ rem
 rem  /fixed is therefore NOT used: it only hides the problem.  src\reloc.c
 rem  supplies one external symbol so a real ADDR64 relocation survives and
 rem  lld-link emits .reloc, which lets the loader place the image anywhere.
-set LDFLAGS=/nologo /driver /subsystem:native /machine:x64 /debug ^
+rem  Public-release builds must not leak the author's local source path.  Keep
+rem  debug metadata outside the shipped image and use a generic PDB name plus
+rem  reproducible linking so the .sys has no absolute PDB path.
+set LDFLAGS=/nologo /driver /subsystem:native /machine:x64 /debug /Brepro /pdbaltpath:blockcache.pdb ^
  /entry:DriverEntry /nodefaultlib /out:"%OUT%\blockcache.sys" ^
  /LIBPATH:"%LIB_KM%"
 

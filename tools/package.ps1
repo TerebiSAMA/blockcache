@@ -6,9 +6,9 @@
 $ErrorActionPreference = 'Stop'
 $workspace = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $productDir = Join-Path $workspace 'product'
-$driverSrc = Join-Path $workspace 'build\blockcache-productfix.sys'
+$driverSrc = Join-Path $workspace 'build\blockcache-public.sys'
 $certSrc = Join-Path $workspace 'build\blockcache-test.cer'
-$expectedDriverSha = '4B6A8BD1E008EC72734DE23F46A76877EE62576252EE9A843BF4D9318879785B'
+$expectedDriverSha = '1C60DE16A1B5CB34A9625C7E39B14A1D644364FF4F79387E5CE52CA4E734C2AE'
 
 function Fail([string]$Message) { throw $Message }
 function Assert-True([bool]$Condition, [string]$Message) { if (-not $Condition) { Fail $Message } }
@@ -89,7 +89,7 @@ try {
         'driver=blockcache.sys',
         ('driver_sha256=' + $driverHash),
         ('driver_size=' + $driverSize),
-        ('driver_build=2026-12-16'),
+        ('driver_build=2026-12-22'),
         'signature=test-signed (CN=BlockCache Test Driver)',
         ('cert_sha256=' + $certHash),
         'note=测试签名包：真机需显式同意启用 Windows 测试签名（关闭 Secure Boot、开启 testsigning、信任测试证书）；虚拟机可直接启用。'

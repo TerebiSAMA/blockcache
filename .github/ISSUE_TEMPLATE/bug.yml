@@ -1,0 +1,83 @@
+name: 故障报告
+description: 安装、加速或界面出现异常，报告问题时请写清实际发生了什么。
+title: "[故障] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **BlockCache 是测试签名预览版，请只用可回退的测试环境测试。** 提交前请删除密码、令牌、私钥、商业机密和不必要的个人信息；公开 Issue 会长期可见。安全问题请改用仓库的 Security → Report a vulnerability 私密报告。
+
+        不知道怎么写？阅读 [AI-DEPLOY.md · 让 AI 帮你提 GitHub Issue](https://github.com/TerebiSAMA/blockcache/blob/main/AI-DEPLOY.md#8-让-ai-帮你提-github-issue)。可以让自己的 AI 用解压包里的 `tools/ai-report.ps1` 先整理和脱敏。
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issues，没有找到相同问题（或会在已有 Issue 补充）。
+          required: true
+        - label: 我已检查内容，确定不包含密码、令牌、私钥、个人隐私或商业机密。
+          required: true
+        - label: 这不是需要私下报告的安全漏洞。
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: BlockCache 版本
+      description: 在哪个 Release 下载的？例如 v1.0.2-test.1。
+      placeholder: v1.0.2-test.1
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 测试环境
+      options:
+        - Hyper-V 虚拟机
+        - 其他虚拟机
+        - 真机
+        - 不确定
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows 版本
+      placeholder: 例如 Windows 10 22H2 x64 / Windows 11 23H2 x64
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 实际现象
+      description: 哪些步骤发生了异常？界面提示、错误代码或蓝屏代码的原文是什么？是否在做读取测试时出现？
+      placeholder: 简明描述你看到的症状和提示原文……
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从下载开始，按顺序写出你做了什么、选了哪种盘和多少容量、是否重启过。请勿写真实密码或账号。
+      placeholder: |
+        1. 从 v1.0.2-test.1 ZIP 解压到……
+        2. 双击启动，向导选择……
+        3. 重启后……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望的结果
+      placeholder: 例如：重启后打开界面显示加速运行中。
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已尝试的处理
+      description: 是否重试过启动缓存、再次重启、按文档回退？结果如何？
+      placeholder: 我试过……，结果是……
+  - type: textarea
+    id: logs
+    attributes:
+      label: 补充诊断或错误日志
+      description: 可选。推荐运行 `tools\ai-diagnose.ps1` 并检查其中是否含不想公开的内容后贴入；或只贴 `%ProgramData%\BlockCache\logs` 里相关的错误行。不要上传完整内存转储或大段无关日志。
+      render: markdown

@@ -1,0 +1,85 @@
+name: 兼容性 / 安装问题
+description: 安装、启动、测试签名、驱动加载或某类机器上无法正常使用时填写。
+title: "[兼容性] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请检查并隐藏主机名、用户名、本机路径、IP、序列号、密码、令牌等敏感信息。安全问题请走私密报告，不要在这里公开利用细节。可参考 [AI-DEPLOY.md](https://github.com/TerebiSAMA/blockcache/blob/main/AI-DEPLOY.md)。
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已搜索现有 Issues；内容已检查，不含敏感信息；这不是私密安全漏洞。
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: BlockCache 版本与来源
+      placeholder: v1.0.2-test.1（从 Releases 下载 / 自己构建）
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows 版本与体系结构
+      placeholder: 例如 Windows 11 24H2 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 设备类型
+      options:
+        - Hyper-V 虚拟机
+        - VMware / VirtualBox / 其他虚拟机
+        - 物理机
+        - 云主机或其他
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: 相关环境（已脱敏）
+      description: 可选。是否有 Hyper-V 启用、内存完整性、Device Guard、第三方杀毒、Intel VMD/RST/RAID、BitLocker、动态盘或非本地磁盘等？不需要写序列号。
+  - type: dropdown
+    id: firmware
+    attributes:
+      label: Secure Boot 状态
+      options:
+        - 已关闭
+        - 已开启
+        - 不确定
+        - 不适用 / 传统 BIOS
+    validations:
+      required: true
+  - type: dropdown
+    id: testsigning
+    attributes:
+      label: 测试签名状态
+      options:
+        - 已开启且已重启生效
+        - 已设置但尚未重启
+        - 未开启
+        - 不确定
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 卡在哪一步 / 实际现象
+      description: 请写清是预检、安装脚本、界面向导、重启、驱动加载、开始加速还是运行中出现问题。附界面提示或错误原文。
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已尝试什么
+      description: 例如换虚拟机、检查 BIOS 虚拟化、重新下载解压、在界面重试启动缓存等，以及各自结果。
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: 脱敏诊断
+      description: 可选。运行 `tools\ai-diagnose.ps1` 后检查并删除不想公开的信息，再贴入相关部分或附日志错误行。
+      render: markdown

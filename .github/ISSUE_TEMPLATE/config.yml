@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔒 私密报告安全问题
+    url: https://github.com/TerebiSAMA/blockcache/security/advisories/new
+    about: 发现安全漏洞或敏感凭据暴露时请私下联系，不要公开贴出利用细节。
+  - name: 🤖 AI 部署与排障手册
+    url: https://github.com/TerebiSAMA/blockcache/blob/main/AI-DEPLOY.md
+    about: 让你的 AI 先读这份文档；里面也说明了如何用工具生成脱敏反馈。
