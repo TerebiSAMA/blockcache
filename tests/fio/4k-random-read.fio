@@ -1,0 +1,36 @@
+; ---------------------------------------------------------------------------
+;  4K random read, raw volume, direct I/O (bypasses the file cache so the
+;  numbers reflect the block cache, not the Windows file cache).
+;
+;  Usage (elevated):
+;    fio 4k-random-read.fio --filename=\\.\PhysicalDrive2 --section=baseline
+;    fio 4k-random-read.fio --filename=\\.\PhysicalDrive2 --section=cached
+;
+;  Replace PhysicalDrive2 with the disk that hosts the volume under test.
+;  NEVER point this at the disk holding the OS / pagefile.
+; ---------------------------------------------------------------------------
+
+[global]
+ioengine=windowsaio
+direct=1
+thread=1
+group_reporting=1
+time_based=1
+ramp_time=10
+runtime=120
+size=4G
+filename=\\.\PhysicalDrive2
+
+[baseline]
+stonewall
+rw=randread
+bs=4k
+iodepth=32
+numjobs=1
+
+[cached]
+stonewall
+rw=randread
+bs=4k
+iodepth=32
+numjobs=1

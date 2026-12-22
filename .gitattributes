@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.sys binary
+*.cer binary
+*.png binary

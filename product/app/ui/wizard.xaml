@@ -1,0 +1,227 @@
+<Window x:Name="WizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="新建加速任务"
+        Width="780" Height="620"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource BrushBg}"
+        FontFamily="{StaticResource AppFontFamily}" FontSize="13"
+        Foreground="{StaticResource BrushText}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+    <Grid Background="{StaticResource BrushBg}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 内容区：左侧步骤指示，右侧三步页面 + 进度页。 -->
+        <Grid Grid.Row="0" Margin="16,16,16,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="188"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="创建加速任务" Style="{StaticResource TitleText}" TextWrapping="NoWrap"/>
+                    <TextBlock Text="按步骤完成缓存盘与容量配置" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                    <ListBox x:Name="LstWizardSteps" Margin="0,12,0,0" Background="Transparent" BorderThickness="0"
+                             SelectedIndex="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                             AutomationProperties.Name="向导步骤" ToolTip="查看新建任务的步骤；请按向导顺序前进" TabIndex="30">
+                        <ListBoxItem Style="{StaticResource OptionsNavItem}"
+                                     AutomationProperties.Name="步骤 1：选择目标卷" ToolTip="第一步：选择要加速读取的数据盘卷">
+                            <StackPanel>
+                                <TextBlock Text="1  选择目标卷" FontSize="13" FontWeight="SemiBold" TextWrapping="NoWrap"/>
+                                <TextBlock Text="要加速读取的数据盘" FontSize="12" Opacity="0.72" Margin="0,2,0,0" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Style="{StaticResource OptionsNavItem}"
+                                     AutomationProperties.Name="步骤 2：缓存盘与容量" ToolTip="第二步：选择缓存盘并设置 L2 缓存容量">
+                            <StackPanel>
+                                <TextBlock Text="2  缓存盘与容量" FontSize="13" FontWeight="SemiBold" TextWrapping="NoWrap"/>
+                                <TextBlock Text="配置 L2 缓存空间" FontSize="12" Opacity="0.72" Margin="0,2,0,0" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Style="{StaticResource OptionsNavItem}"
+                                     AutomationProperties.Name="步骤 3：确认并创建" ToolTip="第三步：核对任务摘要并同意清空缓存盘">
+                            <StackPanel>
+                                <TextBlock Text="3  确认并创建" FontSize="13" FontWeight="SemiBold" TextWrapping="NoWrap"/>
+                                <TextBlock Text="核对摘要与清空确认" FontSize="12" Opacity="0.72" Margin="0,2,0,0" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Style="{StaticResource OptionsNavItem}"
+                                     AutomationProperties.Name="步骤 4：创建进度" ToolTip="第四步：查看创建任务的步骤与执行日志">
+                            <StackPanel>
+                                <TextBlock Text="4  创建进度" FontSize="13" FontWeight="SemiBold" TextWrapping="NoWrap"/>
+                                <TextBlock Text="查看步骤与执行日志" FontSize="12" Opacity="0.72" Margin="0,2,0,0" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                    </ListBox>
+                    <Border Background="{StaticResource BrushAccentSoft}" CornerRadius="8" Padding="10" Margin="0,12,0,0">
+                        <TextBlock Text="提示：创建任务只改变缓存盘。目标卷上的数据不会被改写。" Style="{StaticResource CaptionText}"
+                                   Foreground="{StaticResource BrushAccent}" TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- 右侧页面容器：各页叠放在同一格，默认只显示目标卷页。 -->
+            <Grid x:Name="WizardContent" Grid.Column="2">
+
+                <!-- 第 1 步：选择目标卷 -->
+                <Border x:Name="WizardPageTarget" Style="{StaticResource CardBorder}" Visibility="Visible">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="选择要加速的目标卷" Style="{StaticResource SectionTitleText}" TextWrapping="NoWrap"/>
+                        <TextBlock Grid.Row="1" Text="仅列出非系统、非引导、已挂载、本地固定且可写的卷。加速只作用于读取，不会修改目标卷数据。"
+                                   Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
+                        <TextBlock Grid.Row="2" Text="目标卷" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BrushText}" Margin="0,16,0,6"/>
+                        <ComboBox x:Name="CmbWizardTarget" Grid.Row="3" Height="32" SelectedIndex="0" VerticalContentAlignment="Center"
+                                  AutomationProperties.Name="目标卷" ToolTip="选择要加速读取的本地固定数据卷" TabIndex="31">
+                            <ComboBoxItem Content="正在读取可用目标卷…" AutomationProperties.Name="目标卷选项（等待读取）" ToolTip="可用目标卷列表；读取完成后可在此选择要加速的数据盘"/>
+                        </ComboBox>
+                        <Border Grid.Row="4" Background="{StaticResource BrushAccentSoft}" BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="只读缓存说明" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BrushAccent}" TextWrapping="NoWrap"/>
+                                <TextBlock x:Name="TxtWizardTargetNote" Text="选择目标卷后，将加速该卷上的读取（只读缓存，不改变卷上数据）。" Style="{StaticResource BodyText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="5" Text="没有可用的目标卷？请确认磁盘已联机、已挂载并分配盘符，且不是系统盘或引导盘。"
+                                   Style="{StaticResource CaptionText}" VerticalAlignment="Bottom" Margin="0,12,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- 第 2 步：选择缓存盘与容量 -->
+                <Border x:Name="WizardPageCache" Style="{StaticResource CardBorder}" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="选择缓存盘与容量" Style="{StaticResource SectionTitleText}" TextWrapping="NoWrap"/>
+                        <TextBlock Grid.Row="1" Text="缓存盘用于存放 L2 缓存，将被整盘格式化。系统盘、引导盘及目标卷所在物理盘不会列出。"
+                                   Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
+                        <TextBlock Grid.Row="2" Text="缓存盘" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BrushText}" Margin="0,10,0,4"/>
+                        <ListBox x:Name="LstWizardCacheDisks" Grid.Row="3" Height="86" Background="{StaticResource BrushCard}"
+                                 BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Padding="4"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 AutomationProperties.Name="缓存盘列表" ToolTip="选择要用于 L2 缓存的本地固定磁盘" TabIndex="32" IsTabStop="True">
+                            <ListBoxItem Padding="6,4" HorizontalContentAlignment="Stretch" FocusVisualStyle="{x:Null}"
+                                         AutomationProperties.Name="缓存盘选项（等待读取）" ToolTip="候选缓存盘列表；读取完成后可在此选择">
+                                <TextBlock Text="正在读取可作缓存的本地固定盘…" Style="{StaticResource MutedText}" TextWrapping="NoWrap"/>
+                            </ListBoxItem>
+                        </ListBox>
+                        <TextBlock Grid.Row="4" Text="缓存容量（GiB）" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BrushText}" Margin="0,8,0,4"/>
+                        <Grid Grid.Row="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="104"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="88"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtWizardCapacity" Grid.Column="0" Style="{StaticResource InputTextBox}" Text="32"
+                                     TextAlignment="Right" AutomationProperties.Name="缓存容量（GiB）" ToolTip="输入 1 GiB 到最大可用容量之间的缓存容量" TabIndex="33"/>
+                            <Slider x:Name="SliderWizardCapacity" Grid.Column="2" Minimum="1" Maximum="100" Value="32"
+                                    SmallChange="1" LargeChange="8" TickFrequency="1" VerticalAlignment="Center"
+                                    AutomationProperties.Name="缓存容量滑块" ToolTip="拖动调整缓存容量（GiB）" TabIndex="34"/>
+                            <Button x:Name="BtnWizardMax" Grid.Column="4" Content="设为最大" Style="{StaticResource SecondaryButton}" IsEnabled="False"
+                                    AutomationProperties.Name="设为最大缓存容量" ToolTip="将缓存容量设为缓存盘可容纳的最大值" TabIndex="35"/>
+                        </Grid>
+                        <TextBlock x:Name="TxtWizardRange" Grid.Row="6" Text="可用范围：— GiB" Style="{StaticResource CaptionText}" Margin="0,6,0,0" TextWrapping="NoWrap"/>
+                        <TextBlock x:Name="TxtWizardDetail" Grid.Row="7" Text="实际容量：— GiB · 文件大小：— GiB · 索引常驻：— GiB · 峰值内存：— GiB"
+                                   Style="{StaticResource CaptionText}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtWizardError" Grid.Row="8" Text="" MinHeight="16" Style="{StaticResource CaptionText}"
+                                   Foreground="{StaticResource BrushDanger}" Margin="0,2,0,0" TextWrapping="NoWrap"/>
+                        <Border Grid.Row="9" Background="{StaticResource BrushWarning}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                            <TextBlock x:Name="TxtWizardWipeWarning"
+                                       Text="磁盘 N 将被清空并格式化为 NTFS，所有数据永久丢失；缓存容量 X GiB。请先备份该盘上的全部数据。"
+                                       Foreground="White" FontFamily="{StaticResource AppFontFamily}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- 第 3 步：确认与创建 -->
+                <Border x:Name="WizardPageConfirm" Style="{StaticResource CardBorder}" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="确认并创建缓存任务" Style="{StaticResource SectionTitleText}" TextWrapping="NoWrap"/>
+                        <TextBlock Text="请核对以下配置。点击“创建”后还会显示一次系统最终确认；取消不会写入磁盘。" Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
+                        <Border Background="{StaticResource BrushBg}" BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                            <TextBlock x:Name="TxtWizardSummary" Style="{StaticResource BodyText}" LineHeight="20"
+                                       Text="目标卷：—&#10;缓存盘：—&#10;缓存容量：— GiB&#10;缓存文件大小：— GiB&#10;索引常驻内存：— GiB　｜　峰值内存：— GiB&#10;缓存盘将格式化为 NTFS（所有数据永久丢失）&#10;只读 L2 缓存，不改变目标卷数据&#10;测试签名：—"/>
+                        </Border>
+                        <Border Background="{StaticResource BrushWarningSoft}" BorderBrush="{StaticResource BrushWarning}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
+                            <TextBlock Text="危险操作：格式化会清空缓存盘上的全部数据，且不能通过本程序恢复。" Foreground="{StaticResource BrushWarning}" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+                        <CheckBox x:Name="ChkWipeConsent" Content="我已知晓并同意清空磁盘 N" IsChecked="False" Margin="0,12,0,0"
+                                  FontFamily="{StaticResource AppFontFamily}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BrushDanger}"
+                                  VerticalContentAlignment="Center" FocusVisualStyle="{x:Null}"
+                                  AutomationProperties.Name="同意清空缓存盘" ToolTip="勾选表示已备份缓存盘上的数据，并同意清空并格式化该盘" TabIndex="36"/>
+                        <TextBlock Text="不同意清空缓存盘时，请点击“取消”退出向导；不会有任何磁盘写入。" Style="{StaticResource CaptionText}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 进度页：执行期间只读展示步骤与日志。 -->
+                <Border x:Name="WizardPageProgress" Style="{StaticResource CardBorder}" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="正在创建缓存任务" Style="{StaticResource SectionTitleText}" TextWrapping="NoWrap"/>
+                        <TextBlock Grid.Row="1" Text="请勿关闭此窗口、重启电脑或断开磁盘。下方显示执行中的步骤与日志。" Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
+                        <Border Grid.Row="2" Background="{StaticResource BrushBg}" BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
+                            <TextBlock Style="{StaticResource BodyText}" TextWrapping="Wrap"
+                                       Text="执行步骤：校验目标与缓存盘 → 安装或更新驱动（如需）→ 格式化缓存盘并创建缓存文件 → 启动加速并确认状态。"/>
+                        </Border>
+                        <TextBlock Grid.Row="3" Text="执行日志（最近一行 / 可滚动查看）" Style="{StaticResource CaptionText}" Margin="0,8,0,4"/>
+<TextBox x:Name="TxtWizardLog" Grid.Row="4" Style="{StaticResource LogTextBox}" Height="220" IsReadOnly="True" IsTabStop="True"
+                                 Text="等待开始…" VerticalScrollBarVisibility="Auto"
+                                 AutomationProperties.Name="向导执行日志" ToolTip="显示任务创建过程的步骤日志与错误信息" TabIndex="37"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- 底部向导按钮：逻辑层按当前页启用；初始全部禁用。 -->
+        <Border Grid.Row="1" Background="{StaticResource BrushCard}" BorderBrush="{StaticResource BrushBorder}" BorderThickness="0,1,0,0" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="只读 L2 缓存 · 不写入目标卷" Style="{StaticResource CaptionText}" VerticalAlignment="Center" TextWrapping="NoWrap"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="BtnWizardCancel" Content="取消" Style="{StaticResource SecondaryButton}" IsEnabled="False" Margin="0,0,8,0"
+                            AutomationProperties.Name="取消新建任务向导" ToolTip="关闭向导，不创建任务也不写入磁盘" TabIndex="40"/>
+                    <Button x:Name="BtnWizardBack" Content="上一步" Style="{StaticResource SecondaryButton}" IsEnabled="False" Margin="0,0,8,0"
+                            AutomationProperties.Name="返回向导上一步" ToolTip="返回上一步修改配置" TabIndex="41"/>
+                    <Button x:Name="BtnWizardNext" Content="下一步" Style="{StaticResource PrimaryButton}" IsEnabled="False" Margin="0,0,8,0"
+                            AutomationProperties.Name="向导下一步" ToolTip="确认当前步骤并进入下一步" TabIndex="42"/>
+                    <Button x:Name="BtnWizardSubmit" Content="创建" Style="{StaticResource PrimaryButton}" IsEnabled="False"
+                            AutomationProperties.Name="创建缓存任务" ToolTip="完成清空确认后创建缓存任务；随后还会显示系统最终确认" TabIndex="43"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

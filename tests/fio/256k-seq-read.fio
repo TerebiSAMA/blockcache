@@ -1,0 +1,21 @@
+; ---------------------------------------------------------------------------
+;  Sequential 256K read - sanity check that caching does not hurt throughput.
+;
+;  Usage (elevated):
+;    fio 256k-seq-read.fio --filename=\\.\PhysicalDrive2
+; ---------------------------------------------------------------------------
+
+[global]
+ioengine=windowsaio
+direct=1
+thread=1
+group_reporting=1
+time_based=1
+ramp_time=10
+runtime=120
+size=8G
+filename=\\.\PhysicalDrive2
+rw=read
+bs=256k
+iodepth=16
+numjobs=1

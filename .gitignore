@@ -1,0 +1,23 @@
+# 构建产物与二进制
+build/
+dist/
+*.sys
+*.pdb
+*.obj
+*.raw
+*.cer
+*.log
+
+# 工具链（体积大，按需自行准备，不入库）
+tools/wdk/
+tools/sdkcpp/
+tools/llvm/
+tools/fio/
+
+# 测试环境 / 证据 / 临时产物
+evidence/
+VM虚拟机/
+*.bak
+*.bak-*
+__pycache__/
+*.pyc
