@@ -6174,7 +6174,7 @@ Check 'T4 fix2 M4: completed job monitor tasks are retired asynchronously and dr
         }
         Assert-True ($pkgText -match "Filter '\*\.ps1'") 'package.ps1 must keep BOM rewrite/check limited to *.ps1'
         Assert-True ($pkgText -notmatch "Filter '\*\.xaml'") 'package.ps1 must not require BOM on xaml files'
-        Assert-True ($pkgText -like '*4B6A8BD1E008EC72734DE23F46A76877EE62576252EE9A843BF4D9318879785B*') 'package.ps1 driver SHA256 pin is missing'
+        Assert-True ($pkgText -like '*1C60DE16A1B5CB34A9625C7E39B14A1D644364FF4F79387E5CE52CA4E734C2AE*') 'package.ps1 driver SHA256 pin is missing'
         Assert-True ($pkgText -like '*Get-AuthenticodeSignature*' -and $pkgText -like '*BlockCache Test Driver*') 'package.ps1 driver signature verification is missing'
         Assert-True ($pkgText.Contains("'abcd1234'") -and $pkgText.Contains('[Environment]::UserName')) 'package.ps1 forbidden-content scan is missing'
     }

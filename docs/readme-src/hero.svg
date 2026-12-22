@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="title desc">
+  <title id="title">BlockCache — 给机械盘，加一层内核缓存</title>
+  <desc id="desc">深空蓝背景上的 BlockCache 产品横幅：整盘 L2 只读缓存，写路径直通，开机自动恢复。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050C18"/>
+      <stop offset="0.52" stop-color="#08172A"/>
+      <stop offset="1" stop-color="#071323"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22CBFF" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#127CFF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#127CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6D5CFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#6D5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFB454" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#FFB454" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#8BF2FF"/>
+      <stop offset="0.5" stop-color="#4BC8FF"/>
+      <stop offset="1" stop-color="#6C8EFF"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4FD6FF" stop-opacity="0.48"/>
+      <stop offset="0.48" stop-color="#4F8CFF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#7C6CFF" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="tileFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#163A58"/>
+      <stop offset="0.48" stop-color="#0E223D"/>
+      <stop offset="1" stop-color="#141F44"/>
+    </linearGradient>
+    <linearGradient id="tileBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#74E9FF" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#4280FF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#8A73FF" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="layerTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#99F5FF"/>
+      <stop offset="0.42" stop-color="#4CD7FF"/>
+      <stop offset="1" stop-color="#4C88FF"/>
+    </linearGradient>
+    <linearGradient id="layerMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#52CEFF"/>
+      <stop offset="1" stop-color="#5866FF"/>
+    </linearGradient>
+    <linearGradient id="layerBottom" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3C9AEB"/>
+      <stop offset="1" stop-color="#6847D9"/>
+    </linearGradient>
+    <linearGradient id="chipCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#56E8FF"/>
+      <stop offset="1" stop-color="#3E7CFF"/>
+    </linearGradient>
+    <linearGradient id="chipWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD083"/>
+      <stop offset="1" stop-color="#FF8B5A"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="#A8D4FF" opacity="0.11"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#B5E4FF" opacity="0.022"/>
+    </pattern>
+    <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="tinyGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#000611" flood-opacity="0.62"/>
+    </filter>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="1280" height="440" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="url(#bg)"/>
+    <rect width="1280" height="440" fill="url(#dots)"/>
+    <rect width="1280" height="440" fill="url(#scan)"/>
+    <ellipse cx="1018" cy="210" rx="360" ry="310" fill="url(#glowCyan)"/>
+    <ellipse cx="1155" cy="370" rx="260" ry="220" fill="url(#glowViolet)"/>
+    <ellipse cx="185" cy="430" rx="290" ry="150" fill="#1769FF" opacity="0.12" filter="url(#softBlur)"/>
+
+    <!-- fine orbital lines -->
+    <g fill="none" stroke-linecap="round">
+      <ellipse cx="1010" cy="216" rx="265" ry="146" transform="rotate(-18 1010 216)" stroke="#6BCFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+      <ellipse cx="1010" cy="216" rx="265" ry="146" transform="rotate(-18 1010 216)" stroke="#7FE9FF" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="3 252 22 330 3 500"/>
+      <path d="M760 314 C 835 390, 1120 405, 1232 252" stroke="#668DFF" stroke-opacity="0.23" stroke-width="1.4"/>
+      <path d="M790 120 C 845 34, 1085 24, 1215 132" stroke="#51DFFF" stroke-opacity="0.19" stroke-width="1.2"/>
+    </g>
+
+    <!-- left copy -->
+    <g>
+      <rect x="72" y="47" width="305" height="36" rx="18" fill="#0B2637" fill-opacity="0.88" stroke="#36BFE8" stroke-opacity="0.46"/>
+      <circle cx="94" cy="65" r="5" fill="#5CE9FF"/>
+      <circle cx="94" cy="65" r="9" fill="#5CE9FF" opacity="0.35" filter="url(#tinyGlow)"/>
+      <text x="110" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="2.3" fill="#97EFFF">WINDOWS KERNEL · READ CACHE</text>
+
+      <text x="69" y="165" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-2.2"><tspan fill="#F5FAFF">Block</tspan><tspan fill="url(#brand)">Cache</tspan></text>
+
+      <text x="73" y="232" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="39" font-weight="700" letter-spacing="0.6" fill="#F1F7FF">给机械盘，加一层内核缓存。</text>
+      <text x="74" y="279" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20.5" font-weight="400" letter-spacing="0.4" fill="#9CB3CA">整盘 L2 只读缓存  ·  写路径直通  ·  开机自动恢复</text>
+
+      <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#D8F2FF">
+        <rect x="73" y="326" width="160" height="38" rx="11" fill="#0C2234" stroke="#2B7694" stroke-opacity="0.65"/>
+        <circle cx="96" cy="345" r="3.2" fill="#53E3FF"/><text x="111" y="351">4 KiB 块对齐</text>
+        <rect x="244" y="326" width="171" height="38" rx="11" fill="#0C2234" stroke="#2B7694" stroke-opacity="0.65"/>
+        <circle cx="267" cy="345" r="3.2" fill="#53E3FF"/><text x="282" y="351">最高 1 TiB 容量</text>
+        <rect x="426" y="326" width="171" height="38" rx="11" fill="#0C2234" stroke="#2B7694" stroke-opacity="0.65"/>
+        <circle cx="449" cy="345" r="3.2" fill="#53E3FF"/><text x="464" y="351">Windows 10 / 11</text>
+      </g>
+      <text x="74" y="407" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2.1" fill="#526B85">OPEN-SOURCE PREVIEW  /  MECHANICAL HDD ACCELERATOR</text>
+    </g>
+
+    <!-- right: floating cache tile -->
+    <g>
+      <!-- halo behind the icon -->
+      <circle cx="1012" cy="218" r="110" fill="#36D9FF" opacity="0.20" filter="url(#softBlur)"/>
+      <!-- back tilted pane -->
+      <g transform="rotate(12 1052 214)" opacity="0.62">
+        <rect x="912" y="82" width="268" height="268" rx="57" fill="#0B1933" fill-opacity="0.5" stroke="#6580FF" stroke-opacity="0.35" stroke-width="1.4"/>
+      </g>
+      <g transform="rotate(-9 1004 220)" filter="url(#shadow)">
+        <rect x="874" y="90" width="260" height="260" rx="57" fill="url(#tileFace)"/>
+        <rect x="874.8" y="90.8" width="258.4" height="258.4" rx="56.2" fill="none" stroke="url(#tileBorder)" stroke-width="1.6"/>
+        <rect x="882" y="98" width="244" height="244" rx="50" fill="none" stroke="#A7F3FF" stroke-opacity="0.08" stroke-width="1"/>
+      </g>
+
+      <!-- luminous stacked cache layers -->
+      <g transform="rotate(-9 1004 220)" stroke-linejoin="round">
+        <!-- bottom -->
+        <path d="M1004 305 L1120 250 L1004 195 L888 250 Z" fill="#2B1D78" opacity="0.65"/>
+        <path d="M1004 290 L1113 238 L1004 186 L895 238 Z" fill="url(#layerBottom)" stroke="#6E7CFF" stroke-opacity="0.58" stroke-width="1.2"/>
+        <!-- middle -->
+        <path d="M1004 274 L1113 222 L1004 170 L895 222 Z" fill="#15206D" opacity="0.78"/>
+        <path d="M1004 258 L1111 207 L1004 156 L897 207 Z" fill="url(#layerMid)" stroke="#84D3FF" stroke-opacity="0.62" stroke-width="1.2"/>
+        <!-- top -->
+        <path d="M1004 239 L1110 189 L1004 139 L898 189 Z" fill="#123C66" opacity="0.86"/>
+        <path d="M1004 223 L1106 174 L1004 125 L902 174 Z" fill="url(#layerTop)" stroke="#C0FAFF" stroke-opacity="0.82" stroke-width="1.4"/>
+        <!-- edge highlights -->
+        <path d="M908 175 L1004 129 L1099 175" fill="none" stroke="#E4FCFF" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>
+        <path d="M904 210 L1004 257 L1104 209" fill="none" stroke="#9CEBFF" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M902 242 L1004 291 L1106 241" fill="none" stroke="#A8B1FF" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- hot block nodes on top plane -->
+        <g opacity="0.96">
+          <circle cx="978" cy="172" r="3.2" fill="#FFFFFF"/>
+          <circle cx="1004" cy="159" r="3.2" fill="#FFFFFF"/>
+          <circle cx="1030" cy="172" r="3.2" fill="#FFFFFF"/>
+        </g>
+      </g>
+
+      <!-- floating cache blocks -->
+      <g filter="url(#shadow)">
+        <g transform="rotate(19 806 112)">
+          <rect x="780" y="86" width="52" height="52" rx="14" fill="url(#chipCyan)"/>
+          <rect x="790" y="96" width="32" height="7" rx="3.5" fill="#E8FDFF" opacity="0.8"/>
+          <rect x="790" y="111" width="20" height="7" rx="3.5" fill="#E8FDFF" opacity="0.5"/>
+        </g>
+        <g transform="rotate(-12 1170 112)">
+          <rect x="1146" y="88" width="48" height="48" rx="13" fill="#182D56" stroke="#7089FF" stroke-opacity="0.8"/>
+          <rect x="1158" y="100" width="24" height="24" rx="6" fill="url(#layerMid)" opacity="0.95"/>
+        </g>
+        <g transform="rotate(27 1179 310)">
+          <rect x="1162" y="293" width="34" height="34" rx="9" fill="url(#chipWarm)"/>
+          <circle cx="1179" cy="310" r="4.4" fill="#FFF7E7"/>
+        </g>
+        <g transform="rotate(-23 856 340)">
+          <rect x="834" y="318" width="44" height="44" rx="12" fill="#122C4B" stroke="#43D5FF" stroke-opacity="0.72"/>
+          <rect x="845" y="329" width="10" height="10" rx="2.5" fill="#60E9FF"/>
+          <rect x="858" y="329" width="10" height="10" rx="2.5" fill="#60E9FF" opacity="0.45"/>
+          <rect x="845" y="342" width="10" height="10" rx="2.5" fill="#60E9FF" opacity="0.45"/>
+        </g>
+      </g>
+
+      <!-- glowing data nodes -->
+      <g>
+        <circle cx="746" cy="219" r="3" fill="#66EBFF"/>
+        <circle cx="746" cy="219" r="8" fill="#66EBFF" opacity="0.5" filter="url(#tinyGlow)"/>
+        <circle cx="1210" cy="203" r="2.4" fill="#82A8FF"/>
+        <circle cx="1112" cy="364" r="2.6" fill="#FFB65C"/>
+        <circle cx="1250" cy="282" r="2" fill="#66EBFF" opacity="0.8"/>
+        <circle cx="791" cy="375" r="1.8" fill="#73DDFF" opacity="0.65"/>
+      </g>
+
+      <!-- micro labels -->
+      <text x="1194" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="#6FDDFC" opacity="0.88">L2 / SSD</text>
+      <text x="733" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="#FFBD70" opacity="0.9">READ HIT</text>
+      <path d="M753 286 L769 271 L778 280" fill="none" stroke="#FFBD70" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1200 350 L1216 334" fill="none" stroke="#7CDEFF" stroke-opacity="0.4" stroke-width="1.2"/>
+    </g>
+
+    <!-- border overlay -->
+    <rect x="1" y="1" width="1278" height="438" rx="25" fill="none" stroke="url(#border)" stroke-width="1.5"/>
+  </g>
+</svg>

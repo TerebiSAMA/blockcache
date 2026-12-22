@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-labelledby="title desc">
+  <title id="title">BlockCache 读缓存数据路径</title>
+  <desc id="desc">应用读写请求经过 BlockCache 卷过滤驱动：读命中由独立 L2 只读缓存盘直接返回，未命中从目标数据盘回源并回填；写入直达目标盘并使旧缓存块失效。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050C18"/>
+      <stop offset="0.6" stop-color="#081627"/>
+      <stop offset="1" stop-color="#071221"/>
+    </linearGradient>
+    <radialGradient id="glowCool" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2CD8FF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#2CD8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6D5CFF" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#6D5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF9C56" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#FF9C56" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4FD6FF" stop-opacity="0.5"/>
+      <stop offset="0.48" stop-color="#4F8CFF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#7C6CFF" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="driverBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12324D"/>
+      <stop offset="0.48" stop-color="#0D2138"/>
+      <stop offset="1" stop-color="#11182F"/>
+    </linearGradient>
+    <linearGradient id="driverStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#61E7FF"/>
+      <stop offset="0.52" stop-color="#428FFF"/>
+      <stop offset="1" stop-color="#876DFF"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10283F"/>
+      <stop offset="1" stop-color="#0B192B"/>
+    </linearGradient>
+    <linearGradient id="tileCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6BEFFF"/>
+      <stop offset="1" stop-color="#447FFF"/>
+    </linearGradient>
+    <linearGradient id="tileViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7093FF"/>
+      <stop offset="1" stop-color="#6D59DB"/>
+    </linearGradient>
+    <linearGradient id="tileBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3789EB"/>
+      <stop offset="1" stop-color="#274A9B"/>
+    </linearGradient>
+    <linearGradient id="lineCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#66E8FF"/>
+      <stop offset="1" stop-color="#5CB9FF"/>
+    </linearGradient>
+    <linearGradient id="lineBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#78D8FF"/>
+      <stop offset="1" stop-color="#6D9CFF"/>
+    </linearGradient>
+    <linearGradient id="lineAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD083"/>
+      <stop offset="1" stop-color="#FF9A5E"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="#A8D4FF" opacity="0.095"/>
+    </pattern>
+    <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="17" flood-color="#00040C" flood-opacity="0.55"/>
+    </filter>
+    <filter id="smallGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#58E4FF"/></marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#73C7FF"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#FFB86E"/></marker>
+    <clipPath id="frame"><rect width="1280" height="620" rx="26"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="620" fill="url(#bg)"/>
+    <rect width="1280" height="620" fill="url(#dots)"/>
+    <ellipse cx="476" cy="315" rx="300" ry="248" fill="url(#glowCool)"/>
+    <ellipse cx="1055" cy="236" rx="275" ry="215" fill="url(#glowCyan)"/>
+    <ellipse cx="1110" cy="484" rx="250" ry="190" fill="url(#glowViolet)"/>
+    <ellipse cx="790" cy="442" rx="150" ry="120" fill="url(#glowAmber)"/>
+
+    <!-- heading -->
+    <text x="63" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="2.4" fill="#5FE4FF">ARCHITECTURE  /  DATA PATH</text>
+    <text x="61" y="102" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="37" font-weight="700" letter-spacing="0.4" fill="#F1F7FF">只读加速，数据路径一目了然。</text>
+    <text x="63" y="134" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" fill="#8EA9C1">BlockCache 位于卷 I/O 路径中，把“读”和“写”分开处理。</text>
+
+    <!-- decorative mini logo top right -->
+    <g transform="translate(1126 58)" opacity="0.95">
+      <rect x="0" y="0" width="76" height="76" rx="22" fill="#0E2238" stroke="#3C9CC8" stroke-opacity="0.55"/>
+      <path d="M38 48 L62 36 L38 24 L14 36 Z" fill="#2D4269" stroke="#6486C8" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M38 35 L62 23 L38 11 L14 23 Z" fill="url(#tileCyan)" stroke="#C2FBFF" stroke-width="1" stroke-linejoin="round"/>
+    </g>
+
+    <!-- app node -->
+    <g filter="url(#shadow)">
+      <rect x="46" y="258" width="222" height="128" rx="24" fill="url(#nodeBg)" stroke="#2D4C6D" stroke-width="1.4"/>
+      <circle cx="76" cy="308" r="18" fill="url(#tileBlue)" opacity="0.96"/>
+      <rect x="67" y="299" width="18" height="18" rx="4" fill="none" stroke="#E6FBFF" stroke-width="1.5"/>
+      <path d="M67 306 H85 M74 299 V317" stroke="#E6FBFF" stroke-width="1.35" opacity="0.85"/>
+      <text x="104" y="313" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#EDF7FF">应用 / 文件系统</text>
+      <text x="104" y="338" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" fill="#93ACC4">Windows 存储 I/O</text>
+    </g>
+
+    <!-- request arrow -->
+    <path d="M275 322 H349" fill="none" stroke="url(#lineCyan)" stroke-width="3" stroke-linecap="round" marker-start="url(#arrowCyan)" marker-end="url(#arrowCyan)"/>
+    <text x="278" y="302" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14.5" font-weight="600" fill="#A9DDF8">读 / 写 I/O</text>
+
+    <!-- driver node -->
+    <circle cx="511" cy="322" r="160" fill="#176BFF" opacity="0.13" filter="url(#softBlur)"/>
+    <g filter="url(#shadow)">
+      <rect x="350" y="216" width="322" height="212" rx="30" fill="url(#driverBg)"/>
+      <rect x="351" y="217" width="320" height="210" rx="29" fill="none" stroke="url(#driverStroke)" stroke-width="1.7"/>
+      <path d="M381 218 H641" stroke="#B6F7FF" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+      <rect x="383" y="247" width="52" height="52" rx="15" fill="url(#tileCyan)"/>
+      <path d="M409 282 L430 273 L409 263 L388 273 Z" fill="#FFFFFF" opacity="0.34"/>
+      <path d="M409 270 L430 261 L409 251 L388 261 Z" fill="#FFFFFF" opacity="0.96"/>
+      <text x="451" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.9" fill="#7CEBFF">BLOCKCACHE  /  CORE</text>
+      <text x="450" y="298" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#F5FBFF">卷过滤驱动</text>
+      <text x="384" y="341" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14.5" fill="#9DB8D1">Kernel-mode volume filter  ·  4 KiB</text>
+      <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#CBEFFF">
+        <rect x="383" y="366" width="132" height="31" rx="10" fill="#0D2D42" stroke="#2B9CBF" stroke-opacity="0.62"/>
+        <text x="399" y="387">4 KiB 块对齐</text>
+        <rect x="527" y="366" width="122" height="31" rx="10" fill="#0D2940" stroke="#3D7FC9" stroke-opacity="0.62"/>
+        <text x="544" y="387">L1 + L2 索引</text>
+      </g>
+    </g>
+
+    <!-- driver-cache link -->
+    <path d="M674 263 C 747 263, 794 225, 908 228" fill="none" stroke="url(#lineCyan)" stroke-width="3" stroke-linecap="round" marker-start="url(#arrowCyan)" marker-end="url(#arrowCyan)"/>
+    <text x="733" y="215" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#71E9FF">读命中 / 回填</text>
+    <circle cx="732" cy="248" r="3" fill="#6BE9FF"/>
+
+    <!-- read miss -->
+    <path d="M674 353 C 748 353, 783 403, 908 447" fill="none" stroke="url(#lineBlue)" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+    <text x="699" y="338" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#7CD7FF" paint-order="stroke" stroke="#071426" stroke-width="4" stroke-linejoin="round">读未命中 · 回源</text>
+
+    <!-- write-through -->
+    <path d="M674 388 C 756 389, 791 460, 908 471" fill="none" stroke="url(#lineAmber)" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowAmber)"/>
+    <text x="699" y="380" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#FFC181" paint-order="stroke" stroke="#071426" stroke-width="4" stroke-linejoin="round">写直达 · 失效旧块</text>
+
+    <!-- cache node -->
+    <g filter="url(#shadow)">
+      <rect x="912" y="164" width="322" height="148" rx="26" fill="url(#nodeBg)" stroke="#2A8FB7" stroke-width="1.5"/>
+      <rect x="912" y="164" width="332" height="148" rx="26" fill="none" stroke="#49DDFF" stroke-opacity="0.22"/>
+      <rect x="944" y="196" width="48" height="48" rx="14" fill="url(#tileCyan)"/>
+      <rect x="955" y="208" width="26" height="6" rx="3" fill="#F4FEFF" opacity="0.96"/>
+      <rect x="955" y="218" width="26" height="6" rx="3" fill="#F4FEFF" opacity="0.66"/>
+      <rect x="955" y="228" width="18" height="6" rx="3" fill="#F4FEFF" opacity="0.46"/>
+      <text x="1012" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#64E6FF">L2 CACHE  ·  READ ONLY</text>
+      <text x="1010" y="247" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#F2FBFF">只读缓存盘</text>
+      <text x="1011" y="278" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" fill="#9DB8D1">独立磁盘  ·  容量可调</text>
+      <circle cx="1202" cy="193" r="4" fill="#5CE9FF"/>
+      <circle cx="1202" cy="193" r="9" fill="#5CE9FF" opacity="0.32" filter="url(#smallGlow)"/>
+    </g>
+
+    <!-- target node -->
+    <g filter="url(#shadow)">
+      <rect x="912" y="384" width="322" height="148" rx="26" fill="url(#nodeBg)" stroke="#455FAF" stroke-width="1.5"/>
+      <rect x="946" y="416" width="48" height="48" rx="14" fill="url(#tileViolet)"/>
+      <circle cx="970" cy="440" r="13" fill="none" stroke="#F1F4FF" stroke-width="1.8" opacity="0.95"/>
+      <circle cx="970" cy="440" r="4" fill="#F1F4FF"/>
+      <path d="M982 429 A15 15 0 0 1 983 450" fill="none" stroke="#F1F4FF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <text x="1013" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#9DB7FF">TARGET VOLUME  ·  SOURCE</text>
+      <text x="1010" y="467" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#F2FBFF">目标数据盘</text>
+      <text x="1011" y="498" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" fill="#A2B5D1">原始数据所在卷  ·  如机械盘 F:</text>
+    </g>
+
+    <!-- legend -->
+    <g>
+      <rect x="60" y="551" width="1160" height="46" rx="16" fill="#0A1A2C" fill-opacity="0.9" stroke="#24425F" stroke-opacity="0.9"/>
+      <circle cx="88" cy="574" r="4.5" fill="#5BE7FF"/>
+      <text x="101" y="579" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14.5" fill="#B9D7E9">读命中：由 L2 返回</text>
+      <circle cx="301" cy="574" r="4.5" fill="#70C7FF"/>
+      <text x="314" y="579" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14.5" fill="#B9D7E9">读未命中：目标盘回源并回填</text>
+      <circle cx="590" cy="574" r="4.5" fill="#FFB86E"/>
+      <text x="603" y="579" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14.5" fill="#B9D7E9">写入：直达目标盘，使旧块失效</text>
+      <text x="1193" y="579" text-anchor="end" font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#E6F7FF">只缓存读  ·  不缓存写</text>
+    </g>
+
+    <rect x="1" y="1" width="1278" height="618" rx="25" fill="none" stroke="url(#border)" stroke-width="1.5"/>
+  </g>
+</svg>

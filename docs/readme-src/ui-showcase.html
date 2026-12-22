@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>BlockCache UI showcase</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1280px; height: 860px; overflow: hidden; }
+  body {
+    position: relative;
+    color: #edf6ff;
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background:
+      radial-gradient(circle at 74% 12%, rgba(57, 177, 255, .16), transparent 29%),
+      radial-gradient(circle at 25% 92%, rgba(100, 83, 255, .13), transparent 34%),
+      linear-gradient(135deg, #050c18 0%, #081729 58%, #071322 100%);
+  }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(168, 212, 255, .10) 1.2px, transparent 1.2px);
+    background-size: 32px 32px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.32) 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.32) 100%);
+  }
+  .halo {
+    position: absolute; left: 50%; top: 484px; width: 980px; height: 620px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(54, 210, 255, .20) 0%, rgba(64, 118, 255, .09) 38%, transparent 68%);
+    filter: blur(18px);
+  }
+  .content { position: relative; z-index: 2; padding: 46px 60px 0; }
+  .overline {
+    display: flex; align-items: center; gap: 10px;
+    font: 700 13.5px/1 "Segoe UI", Arial, sans-serif;
+    letter-spacing: 2.4px; color: #5fe4ff;
+  }
+  .overline .spark { width: 6px; height: 6px; border-radius: 50%; background: #5fe4ff; box-shadow: 0 0 12px #5fe4ff; }
+  h1 { margin: 20px 0 0; font-size: 37px; line-height: 1.24; font-weight: 700; letter-spacing: .4px; color: #f2f8ff; }
+  .sub { margin: 12px 0 0; color: #8fa9c1; font-size: 17px; line-height: 1.6; }
+  .badge {
+    position: absolute; right: 60px; top: 66px;
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 38px; padding: 0 17px 0 15px;
+    border-radius: 999px; border: 1px solid rgba(88, 190, 233, .42);
+    background: rgba(11, 33, 53, .72); color: #b9e7f8; font-size: 14.5px; font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #5ce9ff; box-shadow: 0 0 11px rgba(92,233,255,.9); }
+  .frame {
+    position: absolute; left: 188px; top: 177px; width: 904px; height: 637px;
+    padding: 2px; border-radius: 21px;
+    background: linear-gradient(135deg, #6feaff 0%, #3f8dff 38%, #3159b6 68%, #8a70ff 100%);
+    box-shadow: 0 34px 76px rgba(0, 3, 10, .68), 0 10px 24px rgba(0, 5, 15, .48), 0 0 72px rgba(55, 201, 255, .16);
+  }
+  .screen { width: 900px; height: 633px; border-radius: 19px; overflow: hidden; background: #fff; }
+  .screen img { display: block; width: 900px; height: 633px; }
+  .caption-row {
+    position: absolute; left: 60px; right: 60px; top: 830px;
+    display: flex; justify-content: center; align-items: center; gap: 34px;
+    color: #7895af; font-size: 13px; letter-spacing: .35px;
+  }
+  .caption-row span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .caption-row i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #5adfff; opacity: .88; }
+  .caption-row span:nth-child(2) i { background: #67b5ff; }
+  .caption-row span:nth-child(3) i { background: #8f86ff; }
+  .caption-row span:nth-child(4) i { background: #ffb86e; }
+  .grid-line { position: absolute; left: 60px; right: 60px; top: 818px; height: 1px; background: linear-gradient(90deg, transparent, rgba(71,153,212,.25), transparent); }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="halo"></div>
+  <main class="content">
+    <div class="overline"><span class="spark"></span>PRODUCT EXPERIENCE&nbsp; / &nbsp;WPF CONTROL CENTER</div>
+    <h1>内核在后台，状态在眼前。</h1>
+    <p class="sub">原生 WPF 控制界面，把任务状态、容量、实时统计与常用操作收进一屏。</p>
+    <div class="badge"><span class="dot"></span>真实运行界面 · TEST-SIGNED PREVIEW</div>
+  </main>
+  <div class="frame"><div class="screen"><img src="../../assets/readme/ui-main.png" alt="BlockCache 机械盘加速真实运行界面"></div></div>
+  <div class="grid-line"></div>
+  <div class="caption-row">
+    <span><i></i>加速任务与运行状态</span>
+    <span><i></i>整盘容量按需调整</span>
+    <span><i></i>实时统计与趋势</span>
+    <span><i></i>权限与诊断日志入口</span>
+  </div>
+</body>
+</html>

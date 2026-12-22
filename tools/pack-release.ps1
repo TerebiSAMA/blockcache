@@ -62,6 +62,14 @@ try {
         if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { throw ('缺少发布文档 ' + $f) }
         Copy-Item -LiteralPath $src -Destination (Join-Path $stage $f) -Force
     }
+    # README 的主视觉、下载按钮与架构插图是相对路径；解压后也应能完整显示。
+    $readmeAssets = @('hero.svg', 'btn-download.svg', 'btn-guide.svg', 'ui-showcase.png', 'architecture.svg')
+    foreach ($name in $readmeAssets) {
+        $src = Join-Path $repoRoot ('assets\readme\' + $name)
+        if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { throw ('缺少 README 素材 ' + $name) }
+    }
+    [void](New-Item -ItemType Directory -Path (Join-Path $stage 'assets') -Force)
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'assets\readme') -Destination (Join-Path $stage 'assets\readme') -Recurse -Force
     $notice = '最终 ZIP 的 SHA-256 以 GitHub Release 页面公布的 SHA256SUMS.txt 为准（ZIP 无法嵌入自身校验值）'
     if ($hasPlaceholder) {
         $packReadme = $readme.Replace('{{ZIP_SHA256}}', $notice)
@@ -89,10 +97,24 @@ try {
     if ($stageReadme -match '\{\{ZIP_SHA256\}\}' -or $stageReadme -match $shaLinePattern) { throw 'README 哈希/占位符替换失败。' }
 
     if (Test-Path -LiteralPath $assetPath -PathType Leaf) { Remove-Item -LiteralPath $assetPath -Force }
-    # 不用 Compress-Archive：Windows PowerShell 5.1 会把条目分隔符写成反斜杠。
-    # .NET ZipFile 生成正斜杠条目和 UTF-8 名称，跨平台解压工具都能正确识别中文根脚本。
+    # Windows PowerShell 5.1 的 Compress-Archive / CreateFromDirectory 会把条目分隔符写成反斜杠。
+    # 逐项创建条目并显式使用正斜杠，同时写入 UTF-8 名称，跨平台解压工具也能识别中文根脚本。
+    Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [IO.Compression.ZipFile]::CreateFromDirectory($stage, $assetPath, [IO.Compression.CompressionLevel]::Optimal, $false)
+    $zipStream = [IO.File]::Open($assetPath, [IO.FileMode]::Create, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+    try {
+        $archive = New-Object IO.Compression.ZipArchive($zipStream, [IO.Compression.ZipArchiveMode]::Create, $false, [Text.Encoding]::UTF8)
+        try {
+            foreach ($file in @(Get-ChildItem -LiteralPath $stage -Recurse -File)) {
+                $rel = $file.FullName.Substring($stage.Length).TrimStart([char[]]@('\', '/')).Replace('\', '/')
+                [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $rel, [IO.Compression.CompressionLevel]::Optimal)
+            }
+        } finally {
+            $archive.Dispose()
+        }
+    } finally {
+        $zipStream.Dispose()
+    }
     if (-not (Test-Path -LiteralPath $assetPath -PathType Leaf)) { throw 'ZIP 未生成。' }
 
     $hash = (Get-FileHash -LiteralPath $assetPath -Algorithm SHA256).Hash
